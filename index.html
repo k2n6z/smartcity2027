@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nos projets</title>
+<title>INFORMATION SMARTCITY</title>
 
 <style>
 * {
@@ -13,147 +13,247 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #101827;
-    color: white;
+    background: #080808;
+    color: #ff8500;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
 
-header {
-    text-align: center;
-    padding: 35px 20px;
-    background: #17263d;
-    border-bottom: 4px solid #38bdf8;
+/* PANNEAU PRINCIPAL */
+
+.panneau {
+    min-height: 100vh;
+    padding: 25px;
+    background: #080808;
+    display: flex;
+    flex-direction: column;
 }
 
-header h1 {
-    font-size: 48px;
-    margin: 0;
+/* EN-TETE */
+
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ff8500;
+    padding-bottom: 18px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
     letter-spacing: 3px;
+    color: #ff8500;
+    text-shadow: 0 0 8px #ff8500;
 }
 
-header p {
-    color: #a9c5df;
-    font-size: 18px;
+.horloge {
+    font-size: 25px;
+    color: #ff9a24;
+    font-weight: bold;
+    text-shadow: 0 0 8px #ff8500;
 }
 
-.container {
-    padding: 35px;
-    max-width: 1500px;
-    margin: auto;
+/* TITRE */
+
+.titre {
+    text-align: center;
+    padding: 35px 10px;
 }
 
-.projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
+.titre h1 {
+    font-size: clamp(32px, 6vw, 75px);
+    margin: 0;
+    letter-spacing: 6px;
+    color: #ff8500;
+    text-shadow:
+        0 0 5px #ff8500,
+        0 0 15px #ff8500,
+        0 0 30px #a84c00;
 }
 
-.card {
-    background: #1e2c42;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid #344760;
-    transition: transform 0.2s;
+.titre p {
+    color: #ff9a24;
+    letter-spacing: 4px;
+    font-size: 15px;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-}
+/* EFFET LED */
 
-.card img {
+.led {
+    background-image: radial-gradient(
+        circle,
+        #ff8500 1.5px,
+        transparent 2px
+    );
+    background-size: 9px 9px;
+    height: 12px;
     width: 100%;
-    height: 190px;
-    object-fit: cover;
-    background: #344760;
+    opacity: 0.8;
+    margin: 10px 0 25px;
 }
 
-.card-content {
-    padding: 22px;
+/* RUBRIQUES */
+
+.rubrique {
+    border: 1px solid #663600;
+    background: #101010;
+    margin-bottom: 22px;
+    padding: 20px;
+    box-shadow: 0 0 12px rgba(255,133,0,0.12);
 }
 
-.card h2 {
+.rubrique h2 {
+    color: #ff8500;
+    font-size: 25px;
+    letter-spacing: 3px;
     margin-top: 0;
-    color: #38bdf8;
+    text-shadow: 0 0 8px #ff8500;
 }
 
-.card p {
-    color: #cbd5e1;
-    line-height: 1.5;
+.rubrique p {
+    color: #ffb15c;
+    font-size: 19px;
+    line-height: 1.6;
 }
 
-.status {
+/* BANDEAU DEFILANT */
+
+.defilement {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #ff8500;
+    color: #080808;
+    padding: 14px 0;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.defilement span {
     display: inline-block;
-    padding: 7px 12px;
-    border-radius: 20px;
-    background: #14532d;
-    color: #86efac;
-    font-size: 13px;
+    padding-left: 100%;
+    animation: defiler 22s linear infinite;
 }
+
+@keyframes defiler {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* PIED DE PAGE */
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #8296ad;
+    color: #ff8500;
+    padding: 20px;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* PETITS ECRANS */
+
+@media(max-width: 600px) {
+    .entete {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .rubrique h2 {
+        font-size: 19px;
+    }
+
+    .rubrique p {
+        font-size: 16px;
+    }
+
+    .titre h1 {
+        letter-spacing: 2px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🏙️ INFORMATION SMARTCITY</h1>
-    <p>Le panneau d'information et de suivi des projets Smart City</p>
-</header>
+<div class="panneau">
 
-<main class="container">
-    <div class="projects" id="projects"></div>
-</main>
+    <div class="entete">
+        <div class="logo">● SMARTCITY</div>
+        <div class="horloge" id="horloge">00:00:00</div>
+    </div>
 
-<footer>
-    Panneau d'affichage numérique • Raspberry Pi
-</footer>
+    <div class="titre">
+        <h1>INFORMATION SMARTCITY</h1>
+        <p>● PANNEAU D'INFORMATION NUMÉRIQUE ●</p>
+    </div>
+
+    <div class="led"></div>
+
+    <section class="rubrique">
+        <h2>● ACTUALITÉS</h2>
+        <p>
+            Bienvenue sur le panneau d'information
+            de la Smart City.
+        </p>
+    </section>
+
+    <section class="rubrique">
+        <h2>● PROJETS EN COURS</h2>
+        <p>
+            Découvrez les projets et les innovations
+            qui transforment notre ville.
+        </p>
+    </section>
+
+    <section class="rubrique">
+        <h2>● INFORMATIONS MUNICIPALES</h2>
+        <p>
+            Retrouvez ici les annonces et les informations
+            importantes de la ville.
+        </p>
+    </section>
+
+    <section class="rubrique">
+        <h2>● ÉVÉNEMENTS</h2>
+        <p>
+            Retrouvez prochainement les événements
+            et animations de la Smart City.
+        </p>
+    </section>
+
+    <div class="led"></div>
+
+    <div class="defilement">
+        <span>
+            ● INFORMATION SMARTCITY ●
+            BIENVENUE SUR NOTRE PANNEAU NUMÉRIQUE ●
+            DÉCOUVREZ NOS PROJETS ET NOS ACTUALITÉS ●
+        </span>
+    </div>
+
+    <footer>
+        INFORMATION SMARTCITY • PANNEAU NUMÉRIQUE
+    </footer>
+
+</div>
 
 <script>
+function actualiserHorloge() {
+    const maintenant = new Date();
 
-// MODIFIE TES PROJETS ICI
+    document.getElementById("horloge").textContent =
+        maintenant.toLocaleTimeString("fr-FR");
+}
 
-const projets = [
-    {
-        titre: "Projet Raspberry Pi",
-        description: "Création d'un panneau d'affichage numérique connecté.",
-        image: "https://placehold.co/600x400/1e293b/38bdf8?text=Raspberry+Pi",
-        statut: "En cours"
-    },
-    {
-        titre: "Projet Robot",
-        description: "Conception et programmation d'un robot autonome.",
-        image: "https://placehold.co/600x400/1e293b/38bdf8?text=Robot",
-        statut: "Terminé"
-    },
-    {
-        titre: "Projet Domotique",
-        description: "Automatisation et contrôle des équipements à distance.",
-        image: "https://placehold.co/600x400/1e293b/38bdf8?text=Domotique",
-        statut: "En cours"
-    }
-];
-
-const zone = document.getElementById("projects");
-
-projets.forEach(projet => {
-    zone.innerHTML += `
-        <article class="card">
-            <img src="${projet.image}" alt="${projet.titre}">
-            <div class="card-content">
-                <h2>${projet.titre}</h2>
-                <p>${projet.description}</p>
-                <span class="status">${projet.statut}</span>
-            </div>
-        </article>
-    `;
-});
-
+actualiserHorloge();
+setInterval(actualiserHorloge, 1000);
 </script>
 
 </body>
 </html>
+
