@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos projets</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: #17263d;
+    border-bottom: 4px solid #38bdf8;
+}
+
+header h1 {
+    font-size: 48px;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #a9c5df;
+    font-size: 18px;
+}
+
+.container {
+    padding: 35px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1e2c42;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #344760;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #344760;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #38bdf8;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #14532d;
+    color: #86efac;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8296ad;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚀 NOS PROJETS</h1>
+    <p>Découvrez les projets en cours et les réalisations</p>
+</header>
+
+<main class="container">
+    <div class="projects" id="projects"></div>
+</main>
+
+<footer>
+    Panneau d'affichage numérique • Raspberry Pi
+</footer>
+
+<script>
+
+// MODIFIE TES PROJETS ICI
+
+const projets = [
+    {
+        titre: "Projet Raspberry Pi",
+        description: "Création d'un panneau d'affichage numérique connecté.",
+        image: "https://placehold.co/600x400/1e293b/38bdf8?text=Raspberry+Pi",
+        statut: "En cours"
+    },
+    {
+        titre: "Projet Robot",
+        description: "Conception et programmation d'un robot autonome.",
+        image: "https://placehold.co/600x400/1e293b/38bdf8?text=Robot",
+        statut: "Terminé"
+    },
+    {
+        titre: "Projet Domotique",
+        description: "Automatisation et contrôle des équipements à distance.",
+        image: "https://placehold.co/600x400/1e293b/38bdf8?text=Domotique",
+        statut: "En cours"
+    }
+];
+
+const zone = document.getElementById("projects");
+
+projets.forEach(projet => {
+    zone.innerHTML += `
+        <article class="card">
+            <img src="${projet.image}" alt="${projet.titre}">
+            <div class="card-content">
+                <h2>${projet.titre}</h2>
+                <p>${projet.description}</p>
+                <span class="status">${projet.statut}</span>
+            </div>
+        </article>
+    `;
+});
+
+</script>
+
+</body>
+</html>
